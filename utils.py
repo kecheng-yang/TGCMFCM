@@ -64,9 +64,33 @@ def get_dataset(dataset, num_labelled):
         gt = loadmat(LabelPath)['All_Label']
         num_class = gt.max()
         TrLabel, TsLabel = data_partition(loadmat(LabelPath)['All_Label'], num_class, train_num=num_labelled)
-        label_values = None
+        label_values = ["Trees", "Mostly grass", "Mixed ground surface", "Dirt and sand", "Road", "Water",
+                        "Building shadow", "Building", "Sidewalk", "Yellow curb", "Cloth panels"]
         # gpt
-        label_queue = None
+        label_queue = {
+            "Trees": ["Trees show high reflectance in the near-infrared region due to internal leaf structure, and have a strong red-edge feature between red and NIR bands.",
+                      "Trees are typically distributed in clusters with irregular shapes and cast significant shadows, leading to heterogeneous backscatter in radar returns."],
+            "Mostly grass": ["Mostly grass exhibits moderate reflectance in the visible spectrum and high reflectance in the NIR bands, but with less pronounced red-edge than trees.",
+                             "Mostly grass areas are usually uniformly spread over open fields, with smooth spatial textures and low structural variation in radar imagery."],
+            "Mixed ground surface": ["Mixed ground surfaces have inconsistent spectral signatures with varying reflectance across bands due to the presence of both vegetation and bare soil.",
+                                     "Mixed ground surface areas display heterogeneous spatial textures, often near roads or buildings, with intermediate radar reflectivity."],
+            "Dirt and sand": ["Dirt and sand have high reflectance in visible bands and decreasing reflectance toward the short-wave infrared, lacking vegetation-related features.",
+                              "Dirt and sand regions appear in open, exposed areas with fine granular textures and low radar backscatter due to minimal height variation."],
+            "Road": ["Roads have low reflectance on their surfaces, with a relatively flat spectral curve and minimal reflectance differences between visible light and near-infrared bands.",
+                     "Roads usually show linear distributions, connecting buildings and other areas, with high spatial connectivity."],
+            "Water": ["Water absorbs strongly across most spectral bands, particularly in NIR and SWIR, resulting in very low reflectance values.",
+                      "Water bodies appear as smooth, uniform regions with low radar return, and often occupy concave or depressed areas in the terrain."],
+            "Building shadow": ["Building shadows have low reflectance across all spectral bands due to blocked illumination, often causing ambiguity with water and dark surfaces.",
+                                "Building shadows follow the edges of tall structures and vary in size and shape depending on sun angle, causing abrupt intensity changes in radar data."],
+            "Building": ["Buildings exhibit high reflectance in visible bands, with varying spectral signatures depending on rooftop materials like metal, tile, or concrete.",
+                         "Buildings are typically rectangular or square in shape, aligned with roads, and cause strong radar reflections and corner effects."],
+            "Sidewalk": ["Sidewalks show moderate reflectance in visible bands and a flat spectral profile, distinguishable from vegetation but similar to roads.",
+                         "Sidewalks appear as narrow linear features adjacent to roads or buildings, with low height and smooth radar profiles."],
+            "Yellow curb": ["Yellow curbs have high reflectance in the visible yellow band and can be spectrally distinct due to paint pigments.",
+                            "Yellow curbs are thin linear features bordering roads or sidewalks, barely elevated, and often difficult to detect in radar imagery due to their small size."],
+            "Cloth panels": ["Cloth panels display sharp reflectance spikes at specific wavelengths, depending on the calibration material used, often differing starkly from natural surfaces.",
+                             "Cloth panels are laid out in isolated flat patches, used for spectral calibration, and exhibit strong, uniform returns in radar due to their artificial regularity."]
+        }
 
 
     elif dataset == "trento":
@@ -78,9 +102,22 @@ def get_dataset(dataset, num_labelled):
         gt = loadmat(LabelPath)['All_Label']
         num_class = gt.max()
         TrLabel, TsLabel = data_partition(loadmat(LabelPath)['All_Label'], num_class, train_num=num_labelled)
-        label_values = None
+        label_values = ["Apple trees", "Buildings", "Ground", "Wood", "Vineyard", "Road"]
         # kimi
-        label_queue = None
+        label_queue = {
+            "Apple trees": ["Apple trees exhibit high reflectance in the visible light and near-infrared bands, particularly in the red and near-infrared bands, with a significant difference in reflectance between these bands, making them suitable for differentiation using vegetation indices such as NDVI.",
+                            "Apple trees are typically planted in rows, forming regular geometric patterns, and are often located near water sources or buildings."],
+            "Buildings": ["Buildings have low reflectance on their surfaces, with a relatively flat spectral curve and minimal reflectance differences between visible light and near-infrared bands.",
+                          "Buildings possess regular geometric shapes and are usually distributed in urban areas, adjacent to roads and open spaces."],
+            "Ground": ["Ground areas show low spectral reflectance, especially in the near-infrared band, with minimal reflectance variation across different bands.",
+                       "Ground typically displays irregular distribution patterns and is commonly found in undeveloped or exposed regions."],
+            "Wood": ["Wood demonstrates low reflectance in the visible light band and high reflectance in the near-infrared band, exhibiting a typical vegetation spectral curve.",
+                     "Wood usually shows dense vegetation coverage, with high spatial connectivity and is commonly found in natural forest areas."],
+            "Vineyard": ["Vineyards exhibit high reflectance in the red and near-infrared bands, similar to apple trees, but with smaller reflectance differences between these bands.",
+                         "Vineyards typically display regular row-like distributions, akin to apple trees, but with higher planting density."],
+            "Road": ["Roads have low reflectance on their surfaces, with a relatively flat spectral curve and minimal reflectance differences between visible light and near-infrared bands.",
+                     "Roads usually show linear distributions, connecting buildings and other areas, with high spatial connectivity."]
+        }
 
     elif dataset == "augsburg":
         DataPath1 = r'./datasets/augsburg/HSI_data.mat'
@@ -91,9 +128,25 @@ def get_dataset(dataset, num_labelled):
         gt = loadmat(LabelPath)['All_Label']
         num_class = gt.max()
         TrLabel, TsLabel = data_partition(loadmat(LabelPath)['All_Label'], num_class, train_num=num_labelled)
-        label_values = None
+        label_values = ["Forest", "Residential area", "Industrial area", "Low vegetation", "Small farmland",
+                        "Commercial area", "Water"]
         # kimi
-        label_queue = None
+        label_queue = {
+            "Forest": ["Forests exhibit low reflectance in the visible bands and high reflectance in the near-infrared bands, with a distinct vegetation spectral signature.",
+                       "Forests typically have irregular shapes and complex internal structures, forming unique textures with dense tree and vegetation coverage."],
+            "Residential area": ["Residential areas show relatively flat spectral curves with low reflectance, as the surfaces of buildings reflect minimal light across the spectrum.",
+                                 "Residential areas consist of regular geometric shapes, with buildings densely distributed and often adjacent to roads and open spaces."],
+            "Industrial area": ["Industrial areas have low reflectance surfaces with relatively flat spectral curves, possibly featuring reflections from metal or concrete materials.",
+                                "Industrial areas are characterized by large, regular-shaped buildings and warehouses, concentrated in distribution and typically located near major transportation routes."],
+            "Low vegetation": ["Low vegetation has low reflectance in visible bands and moderate reflectance in near-infrared bands, with a vegetation spectral signature but lower reflectance than tall vegetation.",
+                               "Low vegetation usually appears in uniform patches with a fine texture, covering large areas and forming a relatively smooth spatial pattern."],
+            "Small farmland": ["The spectral features of small farmland vary depending on the crops grown, typically showing low reflectance in visible bands and higher reflectance in near-infrared bands.",
+                               "Small farmland is usually in regular geometric shapes, distributed sparsely, and often adjacent to other agricultural or natural vegetation areas."],
+            "Commercial area": ["Commercial areas have low reflectance surfaces with relatively flat spectral curves, possibly including reflections from glass and metal materials.",
+                                "Commercial areas consist of tall buildings and open spaces, concentrated in distribution, typically located in city centers or near major transportation routes."],
+            "Water": ["Water bodies have low reflectance in visible bands, especially in blue and green bands, and almost zero reflectance in near-infrared bands.",
+                      "Water bodies typically appear in linear or block shapes with clear edges, forming a sharp contrast with surrounding land features."]
+        }
 
     elif dataset == "berlin":
         DataPath1 = r'./datasets/berlin/HSI_data.mat'
